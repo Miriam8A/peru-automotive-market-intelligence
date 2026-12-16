@@ -1,0 +1,27 @@
+# Power BI local cache and settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Local datasets (keep directory placeholders)
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Power BI binary files
+*.pbix
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Credentials
+.env
+.env.*
+
+# Temporary files
+~$*
+Thumbs.db
+.DS_Store
