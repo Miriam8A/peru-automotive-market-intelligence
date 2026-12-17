@@ -1,0 +1,19 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["stg_sunarp_inmatriculaciones","fact_inmatriculaciones","pRutaSUNARP"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_inmatriculaciones
+
+ref cultureInfo es-ES
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AutomotiveMarket"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b67a667a-ff99-4cb4-8f20-8f349a87bd3f"
+  }
+}

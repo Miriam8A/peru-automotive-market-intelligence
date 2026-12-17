@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AutomotiveMarket"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b569efc1-ed40-4c4a-9fdb-bb32d20870b2"
+  }
+}

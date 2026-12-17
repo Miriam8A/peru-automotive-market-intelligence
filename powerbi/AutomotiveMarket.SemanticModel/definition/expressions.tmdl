@@ -1,0 +1,28 @@
+expression stg_sunarp_inmatriculaciones =
+		let
+		    Origen = Excel.Workbook(File.Contents(pRutaSUNARP), null, true),
+		    #"INMATRICULACIONES PROP VEHICUL_Sheet" = Origen{[Item="INMATRICULACIONES PROP VEHICUL",Kind="Sheet"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"INMATRICULACIONES PROP VEHICUL_Sheet",{"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas quitadas",{{"Column1", "Etiqueta"}}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado", "AÑO", each if [Etiqueta] = null then null
+		else if Text.StartsWith([Etiqueta], "AÑO ") then
+		    Text.AfterDelimiter([Etiqueta], "AÑO ")
+		else null),
+		    #"Rellenar hacia abajo" = Table.FillDown(#"Personalizada agregada",{"AÑO"}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Rellenar hacia abajo",{{"AÑO", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 5bdb5a1c-65ab-4086-a404-8aa4c9084fe9
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+/// Path to the original SUNARP vehicle registration dataset.
+expression pRutaSUNARP = "C:\Users\ARLETH\Documents\GitHub\peru-automotive-market-intelligence\data\raw\Dataset -primera-de-dominio-primera-inscripcion-de-vehiculo Del 2005 al 2026-2.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b54fd7f9-10ba-4b56-a14a-8e79da9afc7c
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
