@@ -14,6 +14,8 @@ annotation PBI_QueryOrder = ["stg_sunarp_inmatriculaciones","fact_inmatriculacio
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table fact_inmatriculaciones
+ref table DateTableTemplate_26dce6e6-5649-4b2b-b499-5d1f24ee7115
+ref table LocalDateTable_0fb5fd7a-c9e1-4192-9185-17dfe4db0630
 
 ref cultureInfo es-ES
 

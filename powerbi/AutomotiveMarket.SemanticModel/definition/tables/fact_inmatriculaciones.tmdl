@@ -9,108 +9,46 @@ table fact_inmatriculaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column Column2
-		dataType: string
-		lineageTag: 7699ddb8-9a94-4712-b58f-56a966dd870f
-		summarizeBy: none
-		sourceColumn: Column2
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column3
-		dataType: string
-		lineageTag: 187496b4-c5d3-4237-b547-ac7f26f59cc9
-		summarizeBy: none
-		sourceColumn: Column3
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column4
-		dataType: string
-		lineageTag: 55ed8ea5-91f6-416c-9098-e455c1883149
-		summarizeBy: none
-		sourceColumn: Column4
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column5
-		dataType: string
-		lineageTag: 866dc2f6-b52a-4445-ac23-e251eff27253
-		summarizeBy: none
-		sourceColumn: Column5
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column6
-		dataType: string
-		lineageTag: d36fbbc6-d6bf-41c8-af70-ff008a3afa40
-		summarizeBy: none
-		sourceColumn: Column6
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column7
-		dataType: string
-		lineageTag: aa4b31a9-4e35-4b01-8519-4e97e887ff38
-		summarizeBy: none
-		sourceColumn: Column7
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column8
-		dataType: string
-		lineageTag: a26c8271-731b-4658-8887-4798706d2e68
-		summarizeBy: none
-		sourceColumn: Column8
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column9
-		dataType: string
-		lineageTag: 59642c92-76bd-4e15-ba7f-a3d260246782
-		summarizeBy: none
-		sourceColumn: Column9
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column10
-		dataType: string
-		lineageTag: c26f4944-bad6-4680-97a0-f9c52ddcffcf
-		summarizeBy: none
-		sourceColumn: Column10
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column11
-		dataType: string
-		lineageTag: 775a77a2-7ee9-40ff-aa7f-85564d2303e0
-		summarizeBy: none
-		sourceColumn: Column11
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column12
-		dataType: string
-		lineageTag: 894ef84e-db1c-45fd-9931-f7c7773ea7d5
-		summarizeBy: none
-		sourceColumn: Column12
-
-		annotation SummarizationSetBy = Automatic
-
-	column Column13
-		dataType: string
-		lineageTag: 84f089f0-e7d0-4275-9e0d-269a5579d311
-		summarizeBy: none
-		sourceColumn: Column13
-
-		annotation SummarizationSetBy = Automatic
-
 	column AÑO
 		dataType: int64
 		formatString: 0
 		lineageTag: d1d63661-91a7-41ae-9cf3-618402a5ce0a
 		summarizeBy: sum
 		sourceColumn: AÑO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 594e4b2c-1012-4ee8-a2ff-e293c7903e68
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 970ae757-1b73-441c-a471-6fe84547a5ac
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variación
+			isDefault
+			relationship: 8b8358ce-e287-4e0e-a1f0-99117b12b44b
+			defaultHierarchy: LocalDateTable_0fb5fd7a-c9e1-4192-9185-17dfe4db0630.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Inmatriculaciones
+		dataType: int64
+		formatString: 0
+		lineageTag: a5ace4c2-d961-41f4-9f75-d47ff1d1387f
+		summarizeBy: sum
+		sourceColumn: Inmatriculaciones
 
 		annotation SummarizationSetBy = Automatic
 
@@ -150,9 +88,19 @@ table fact_inmatriculaciones
 				)),
 				    #"Filas filtradas" = Table.SelectRows(#"Personalizada agregada", each ([EsDepartamento] = true)),
 				    #"Columnas quitadas" = Table.RemoveColumns(#"Filas filtradas",{"EsDepartamento"}),
-				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"Etiqueta", "Departamento"}})
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"Etiqueta", "Departamento"}}),
+				    #"Otras columnas con anulación de dinamización" = Table.UnpivotOtherColumns(#"Columnas con nombre cambiado", {"Departamento", "AÑO"}, "Atributo", "Valor"),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Otras columnas con anulación de dinamización",{{"Atributo", "ColumnaMes"}, {"Valor", "Inmatriculaciones"}}),
+				    #"Personalizada agregada1" = Table.AddColumn(#"Columnas con nombre cambiado1", "Mes", each Number.FromText(
+				    Text.AfterDelimiter([ColumnaMes], "Column")
+				) - 1),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Personalizada agregada1",{{"Mes", Int64.Type}}),
+				    #"Personalizada agregada2" = Table.AddColumn(#"Tipo cambiado", "Fecha", each #date([AÑO], [Mes], 1)),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Personalizada agregada2",{{"Fecha", type date}, {"Departamento", type text}, {"AÑO", Int64.Type}, {"Mes", Int64.Type}, {"Inmatriculaciones", Int64.Type}}),
+				    #"Columnas quitadas1" = Table.RemoveColumns(#"Tipo cambiado1",{"ColumnaMes"}),
+				    #"Columnas reordenadas" = Table.ReorderColumns(#"Columnas quitadas1",{"Departamento", "AÑO", "Mes", "Fecha", "Inmatriculaciones"})
 				in
-				    #"Columnas con nombre cambiado"
+				    #"Columnas reordenadas"
 
 	annotation PBI_NavigationStepName = Navegación
 

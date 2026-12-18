@@ -1,0 +1,5 @@
+relationship 8b8358ce-e287-4e0e-a1f0-99117b12b44b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_inmatriculaciones.Fecha
+	toColumn: LocalDateTable_0fb5fd7a-c9e1-4192-9185-17dfe4db0630.Date
+
