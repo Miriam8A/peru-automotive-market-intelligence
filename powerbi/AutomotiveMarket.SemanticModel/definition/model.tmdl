@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["stg_sunarp_inmatriculaciones","fact_inmatriculaciones","pRutaSUNARP"]
+annotation PBI_QueryOrder = ["stg_sunarp_inmatriculaciones","fact_inmatriculaciones","pRutaSUNARP","qa_resumen_fact","qa_totales_sunarp","qa_validacion_,mensual"]
 
 annotation PBI_ProTooling = ["DevMode"]
 

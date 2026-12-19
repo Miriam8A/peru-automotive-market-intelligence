@@ -26,3 +26,72 @@ expression pRutaSUNARP = "C:\Users\ARLETH\Documents\GitHub\peru-automotive-marke
 
 	annotation PBI_ResultType = Text
 
+expression qa_resumen_fact =
+		let
+		    Origen = fact_inmatriculaciones,
+		    #"Filas agrupadas" = Table.Group(
+		    Origen,
+		    {"Fecha"},
+		    {
+		        {"TotalCalculado", each List.Sum([Inmatriculaciones]), Int64.Type},
+		        {"CantidadRegistros", each Table.RowCount(_), Int64.Type},
+		        {"DepartamentosDistintos", each List.Count(List.Distinct([Departamento])), Int64.Type}
+		    }
+		)
+		in
+		    #"Filas agrupadas"
+	lineageTag: 45f1bd5d-cc83-4508-8c31-4c4fcf9c0d01
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression qa_totales_sunarp =
+		let
+		    Origen = stg_sunarp_inmatriculaciones,
+		    #"Filas filtradas" = Table.SelectRows(Origen, each ([Etiqueta] = "TOTAL")),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Filas filtradas",{"Etiqueta"}),
+		    #"Otras columnas con anulación de dinamización" = Table.UnpivotOtherColumns(#"Columnas quitadas", {"AÑO"}, "Atributo", "Valor"),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas con anulación de dinamización",{{"Atributo", "ColumnaMes"}, {"Valor", "TotalOficial"}}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado", "Mes", each Number.FromText(
+		    Text.AfterDelimiter([ColumnaMes], "Column")
+		) - 1),
+		    #"Personalizada agregada1" = Table.AddColumn(#"Personalizada agregada", "Fecha", each #date([AÑO], [Mes], 1)),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Personalizada agregada1",{{"Mes", Int64.Type}, {"Fecha", type date}}),
+		    #"Filas filtradas1" = Table.SelectRows(#"Tipo cambiado", each [Fecha] <= #date(2026, 2, 1)),
+		    #"Columnas quitadas1" = Table.RemoveColumns(#"Filas filtradas1",{"ColumnaMes", "Mes", "AÑO"})
+		in
+		    #"Columnas quitadas1"
+	lineageTag: f08ae6bd-0099-4a86-85f6-ef3d769a4488
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression qa_validacion_,mensual =
+		let
+		    Origen = Table.NestedJoin(qa_resumen_fact, {"Fecha"}, qa_totales_sunarp, {"Fecha"}, "qa_totales_sunarp", JoinKind.FullOuter),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"qa_totales_sunarp", "qa_validation_mensual"}}),
+		    #"Se expandió qa_validation_mensual" = Table.ExpandTableColumn(#"Columnas con nombre cambiado", "qa_validation_mensual", {"TotalOficial", "Fecha"}, {"qa_validation_mensual.TotalOficial", "qa_validation_mensual.Fecha"}),
+		    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Se expandió qa_validation_mensual",{{"qa_validation_mensual.TotalOficial", "TotalOficial"}, {"qa_validation_mensual.Fecha", "FechaOficial"}}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado1", "Diferencia", each [TotalCalculado] - [TotalOficial]),
+		    #"Personalizada agregada1" = Table.AddColumn(#"Personalizada agregada", "EstadoValidacion", each if [TotalCalculado] = null or [TotalOficial] = null then
+		    "Registro faltante"
+		else if [CantidadRegistros] <> 24 then
+		    "Revisar registros"
+		else if [DepartamentosDistintos] <> 24 then
+		    "Revisar departamentos"
+		else if [Diferencia] = 0 then
+		    "OK"
+		else
+		    "Discrepancia"),
+		    #"Filas filtradas" = Table.SelectRows(#"Personalizada agregada1", each true),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"Diferencia", Int64.Type}, {"EstadoValidacion", type text}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 26449d62-c6ed-4bfd-b35a-76e44ace4037
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
