@@ -1,5 +1,8 @@
-relationship 8b8358ce-e287-4e0e-a1f0-99117b12b44b
-	joinOnDateBehavior: datePartOnly
+relationship 30e83df7-03ee-ef82-fd6d-3349cc947fcc
 	fromColumn: fact_inmatriculaciones.Fecha
-	toColumn: LocalDateTable_0fb5fd7a-c9e1-4192-9185-17dfe4db0630.Date
+	toColumn: dim_fecha.Fecha
+
+relationship 75f1f6cc-dd31-ca8a-8d3a-adb1606f70ed
+	fromColumn: fact_inmatriculaciones.Departamento
+	toColumn: dim_departamento.Departamento
 

@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 166.39999389648438,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 265,
+            "y": 0
+          },
+          "nodeIndex": "fact_inmatriculaciones",
+          "nodeLineageTag": "0ffabf3b-4535-471f-b6df-5723d16cd2f0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 96,
+            "y": 262
+          },
+          "nodeIndex": "dim_departamento",
+          "nodeLineageTag": "b6869ba6-29c4-4e09-b37b-253fdff6122d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 434,
+            "y": 261
+          },
+          "nodeIndex": "dim_fecha",
+          "nodeLineageTag": "484b2ea7-4267-4059-be7d-126e388cf377",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

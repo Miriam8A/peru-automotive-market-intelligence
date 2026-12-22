@@ -9,13 +9,13 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["stg_sunarp_inmatriculaciones","fact_inmatriculaciones","pRutaSUNARP","qa_resumen_fact","qa_totales_sunarp","qa_validacion_,mensual"]
+annotation PBI_QueryOrder = ["stg_sunarp_inmatriculaciones","fact_inmatriculaciones","pRutaSUNARP","qa_resumen_fact","qa_totales_sunarp","qa_validacion_,mensual","dim_departamento","dim_fecha"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table fact_inmatriculaciones
-ref table DateTableTemplate_26dce6e6-5649-4b2b-b499-5d1f24ee7115
-ref table LocalDateTable_0fb5fd7a-c9e1-4192-9185-17dfe4db0630
+ref table dim_departamento
+ref table dim_fecha
 
 ref cultureInfo es-ES
 

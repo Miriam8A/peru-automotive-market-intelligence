@@ -1,0 +1,25 @@
+table dim_departamento
+	lineageTag: b6869ba6-29c4-4e09-b37b-253fdff6122d
+
+	column Departamento
+		dataType: string
+		lineageTag: ca5b48f1-d85d-4abb-a32d-10991ba8ee99
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_departamento = m
+		mode: import
+		source =
+				let
+				    Origen = fact_inmatriculaciones,
+				    #"Otras columnas quitadas" = Table.SelectColumns(Origen,{"Departamento"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas")
+				in
+				    #"Duplicados quitados"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

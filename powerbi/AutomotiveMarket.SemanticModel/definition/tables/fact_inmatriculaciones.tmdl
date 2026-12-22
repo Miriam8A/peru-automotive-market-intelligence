@@ -34,11 +34,6 @@ table fact_inmatriculaciones
 		summarizeBy: none
 		sourceColumn: Fecha
 
-		variation Variación
-			isDefault
-			relationship: 8b8358ce-e287-4e0e-a1f0-99117b12b44b
-			defaultHierarchy: LocalDateTable_0fb5fd7a-c9e1-4192-9185-17dfe4db0630.'Jerarquía de fechas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
