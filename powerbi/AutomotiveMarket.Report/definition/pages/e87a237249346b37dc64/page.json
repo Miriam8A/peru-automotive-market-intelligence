@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "e87a237249346b37dc64",
-  "displayName": "Página 1",
+  "displayName": "Pruebas DAX",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280

@@ -1,6 +1,45 @@
 table fact_inmatriculaciones
 	lineageTag: 0ffabf3b-4535-471f-b6df-5723d16cd2f0
 
+	measure 'Total Inmatriculaciones' =
+			
+			SUM(fact_inmatriculaciones[Inmatriculaciones])
+		formatString: 0
+		lineageTag: 081115d4-19a3-45d5-91c3-f459839b099a
+
+	measure 'Total Registros' = COUNTROWS(fact_inmatriculaciones)
+		formatString: 0
+		lineageTag: dc6562f0-1744-4816-974c-fd70218f7ba0
+
+	measure 'Max Inmatriculaciones' = MAX(fact_inmatriculaciones[Inmatriculaciones])
+		formatString: 0
+		lineageTag: 14a597f3-611e-403a-baf2-6a593d3158ad
+
+	measure 'Departamentos con Datos' = DISTINCTCOUNT(fact_inmatriculaciones[Departamento])
+		formatString: 0
+		lineageTag: 068aa980-4866-46ca-b9cf-7e4f0db848f0
+
+	measure 'Total Lima' = CALCULATE([Total Inmatriculaciones], dim_departamento[Departamento] = "LIMA")
+		formatString: 0
+		lineageTag: 4b279ab1-4331-4e75-89cb-ff3ff50d2d0f
+
+	measure 'Total Arequipa' = CALCULATE([Total Inmatriculaciones], dim_departamento[Departamento] = "AREQUIPA")
+		formatString: 0
+		lineageTag: 1a8b896f-16b9-4358-8c25-8c5a328b0263
+
+	measure 'Total Nacional' = CALCULATE([Total Inmatriculaciones], REMOVEFILTERS(dim_departamento[Departamento]))
+		formatString: 0
+		lineageTag: 177f6f71-1e04-41c8-b965-70edcaadcac4
+
+	measure 'Participacion Departamental %' = DIVIDE([Total Inmatriculaciones], [Total Nacional])
+		lineageTag: dac28262-bc80-43ef-b589-20cf0023e3e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Historico Nacional' = CALCULATE([Total Inmatriculaciones], REMOVEFILTERS(dim_departamento), REMOVEFILTERS(dim_fecha))
+		formatString: 0
+		lineageTag: 2c9c850b-d56e-487d-9e8b-9c49e1abf13d
+
 	column Departamento
 		dataType: string
 		lineageTag: 20dd1f48-0e2c-4244-948a-c4f08ab4972e

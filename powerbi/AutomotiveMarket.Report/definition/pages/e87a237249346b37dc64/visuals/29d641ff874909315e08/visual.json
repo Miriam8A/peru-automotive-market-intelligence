@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "29d641ff874909315e08",
+  "position": {
+    "x": 375.71428571428572,
+    "y": 451.42857142857144,
+    "z": 8,
+    "height": 120.00000000000001,
+    "width": 238.57142857142858,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_inmatriculaciones"
+                    }
+                  },
+                  "Property": "Total Nacional"
+                }
+              },
+              "queryRef": "fact_inmatriculaciones.Total Nacional",
+              "nativeQueryRef": "Total Nacional",
+              "format": "0"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_inmatriculaciones"
+                  }
+                },
+                "Property": "Total Nacional"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

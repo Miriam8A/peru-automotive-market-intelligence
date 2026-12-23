@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "b0443cac54caa2186d0c",
+  "position": {
+    "x": 24.285714285714288,
+    "y": 571.42857142857144,
+    "z": 9,
+    "height": 128.57142857142858,
+    "width": 292.85714285714289,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_inmatriculaciones"
+                    }
+                  },
+                  "Property": "Participacion Departamental %"
+                }
+              },
+              "queryRef": "fact_inmatriculaciones.Participacion Departamental %",
+              "nativeQueryRef": "Participacion Departamental %",
+              "format": "0.00 %;-0.00 %;0.00 %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_inmatriculaciones"
+                  }
+                },
+                "Property": "Participacion Departamental %"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

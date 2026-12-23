@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "4bc48a06d60d1e0b4792",
+  "position": {
+    "x": 375.71428571428572,
+    "y": 338.57142857142861,
+    "z": 5,
+    "height": 114.28571428571429,
+    "width": 264.28571428571428,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_inmatriculaciones"
+                    }
+                  },
+                  "Property": "Departamentos con Datos"
+                }
+              },
+              "queryRef": "fact_inmatriculaciones.Departamentos con Datos",
+              "nativeQueryRef": "Departamentos con Datos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_inmatriculaciones"
+                  }
+                },
+                "Property": "Departamentos con Datos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
